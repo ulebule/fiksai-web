@@ -1,0 +1,150 @@
+:root {
+  --orange: #f28c28;
+  --orange-deep: #c45f10;
+  --teal: #1f7a6e;
+  --teal-dark: #155a51;
+  --mint: #e8f5f0;
+  --ink: #17322d;
+  --ink-soft: #4f625e;
+  --concrete: #eef1ef;
+  --line: #dce3e0;
+  --white: #ffffff;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--concrete);
+}
+
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--teal-dark); }
+
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+
+.skip {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--ink); color: var(--white); padding: 8px 14px; border-radius: 8px;
+}
+.skip:focus { left: 8px; z-index: 10; }
+
+.wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+
+/* Glava */
+.top { padding: 22px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 850; font-size: 22px; letter-spacing: -0.03em; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; }
+.brand b { color: var(--orange-deep); font-weight: 850; }
+.top nav a { font-weight: 650; text-decoration: none; margin-left: 18px; }
+
+/* Uvod */
+.hero { padding: 24px 0 72px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+h1 {
+  font-size: clamp(44px, 7.4vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 850;
+  margin: 0 0 22px;
+}
+.lead { font-size: clamp(19px, 2.2vw, 22px); color: var(--ink-soft); max-width: 30ch; margin: 0 0 30px; }
+.status {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--white); border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 10px 18px; font-weight: 600; font-size: 15px;
+}
+.status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); flex: none; }
+
+/* Fiksova kartica: isti oranžni panel kot v aplikaciji */
+.fiks-card {
+  position: relative;
+  background: radial-gradient(circle at 78% 30%, #f7b06a 0, var(--orange) 55%);
+  border-radius: var(--radius-lg);
+  padding: 30px 30px 0;
+  min-height: 520px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.chat { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; max-width: 78%; }
+.msg { border-radius: 20px; padding: 13px 18px; font-size: 17px; line-height: 1.4; box-shadow: 0 6px 18px rgba(80, 40, 0, 0.12); }
+.msg.you { align-self: flex-start; background: var(--white); color: var(--ink); border-bottom-left-radius: 6px; }
+.msg.fiks { align-self: flex-start; background: var(--ink); color: var(--white); border-bottom-left-radius: 6px; }
+.msg.fiks strong { color: #ffc58a; }
+.msg small { display: block; font-size: 13px; opacity: 0.7; margin-bottom: 2px; font-weight: 600; }
+.fiks-card img { position: absolute; right: -6px; bottom: -10px; width: min(62%, 330px); height: auto; z-index: 1; }
+
+/* Odsek */
+section { padding: 72px 0; }
+h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 850; margin: 0 0 14px; }
+.sub { color: var(--ink-soft); font-size: 19px; max-width: 52ch; margin: 0 0 40px; }
+
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: k; }
+.steps li { background: var(--white); border-radius: var(--radius-md); padding: 28px 26px 30px; counter-increment: k; }
+.steps li::before {
+  content: counter(k);
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--mint); color: var(--teal); font-weight: 850; font-size: 20px;
+  margin-bottom: 18px;
+}
+.steps h3 { font-size: 21px; letter-spacing: -0.02em; margin: 0 0 8px; }
+.steps p { margin: 0; color: var(--ink-soft); }
+
+/* Za mojstre */
+.pros { background: var(--teal); color: var(--white); border-radius: var(--radius-lg); padding: 56px clamp(24px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.pros h2 { color: var(--white); }
+.pros p { color: #d3ece6; font-size: 18px; margin: 0 0 26px; }
+.pros ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pros li { background: rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 16px 18px; }
+.pros li b { display: block; color: var(--white); font-size: 17px; }
+.pros li span { color: #cfe7e1; font-size: 16px; }
+.button {
+  display: inline-block; background: var(--white); color: var(--teal-dark);
+  font-weight: 750; text-decoration: none; padding: 15px 24px; border-radius: 999px;
+}
+.button:hover { background: var(--mint); color: var(--teal-dark); }
+
+/* Noga */
+footer { padding: 40px 0 56px; color: var(--ink-soft); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1.5px solid var(--line); padding-top: 26px; }
+footer nav a { margin-right: 20px; }
+
+/* Pravna besedila */
+.doc { background: var(--white); border-radius: var(--radius-lg); padding: clamp(28px, 5vw, 64px); margin: 8px auto 56px; max-width: 820px; }
+.doc h1 { font-size: clamp(36px, 5vw, 52px); }
+.doc h2 { font-size: 26px; letter-spacing: -0.02em; margin: 40px 0 10px; }
+.doc p, .doc li { max-width: 68ch; }
+.doc .updated { color: var(--ink-soft); margin-top: -8px; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 4px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.doc th { background: var(--concrete); font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .pros { grid-template-columns: 1fr; }
+  .fiks-card { min-height: 470px; }
+  .steps { grid-template-columns: 1fr; }
+  .top nav a:first-child { display: none; }
+}
+
+@media (max-width: 420px) {
+  .chat { max-width: 92%; }
+  .fiks-card img { width: 58%; }
+}
+
+/* Fiksov odgovor se enkrat pokaže z zamikom; brez gibanja, če ga uporabnik ne želi. */
+@media (prefers-reduced-motion: no-preference) {
+  .msg.fiks { animation: pojav 0.5s ease-out 0.9s both; }
+  @keyframes pojav { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
